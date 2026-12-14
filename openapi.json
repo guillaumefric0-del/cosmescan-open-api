@@ -109,6 +109,53 @@
           "429": { "description": "Rate limit exceeded" }
         }
       }
+    },
+    "/v1/recalls": {
+      "get": {
+        "operationId": "listSafetyRecalls",
+        "summary": "List curated EU Safety Gate (RAPEX) & FDA cosmetic safety recalls",
+        "parameters": [
+          {
+            "name": "brand",
+            "in": "query",
+            "required": false,
+            "description": "Optional brand slug (e.g. dior, clinique) or brand name.",
+            "schema": { "type": "string", "example": "dior" }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Optional keyword search across product line, substance, authority, or reference.",
+            "schema": { "type": "string", "example": "lilial" }
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "description": "Optional severity filter (CRITICAL, HIGH_RISK, WARNING).",
+            "schema": { "type": "string", "example": "HIGH_RISK" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum results to return (1-50, default 20).",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 20 }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Pagination offset (default 0).",
+            "schema": { "type": "integer", "minimum": 0, "default": 0 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Paginated safety recalls list" },
+          "429": { "description": "Rate limit exceeded" }
+        }
+      }
     }
   }
 }

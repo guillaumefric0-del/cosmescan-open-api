@@ -66,11 +66,19 @@ GET https://cosmescan-vision.guillaumefric0.workers.dev/v1/brands?q=dior&limit=2
 ```http
 GET https://cosmescan-vision.guillaumefric0.workers.dev/v1/brands/dior
 ```
+*(Singular aliases `/v1/brand` and `/v1/brand/{id}` are also accepted.)*
 
-### 4. OpenAPI 3.1 Specification
+### 4. List curated EU Safety Gate (RAPEX) & FDA cosmetic recalls
+```http
+GET https://cosmescan-vision.guillaumefric0.workers.dev/v1/recalls?brand=dior&limit=20
+```
+Optional query parameters: `brand`, `q` (keyword search), `severity` (`CRITICAL`, `HIGH_RISK`, `WARNING`), `limit` (1-50), `offset`.
+
+### 5. OpenAPI 3.1 Specification
 ```http
 GET https://cosmescan-vision.guillaumefric0.workers.dev/v1/openapi.json
 ```
+*(Alias `/v1/openapi` also accepted.)*
 
 ---
 
@@ -113,6 +121,9 @@ print(f"{data['brand']['name']} — manufactured {data['productionDateFormatted'
 - **2026 Cosmetic Counterfeit Observatory (306 cloned batch codes):** https://cosmescan.com/observatory-2026/
 - **EU Regulation (EC) 1223/2009 Methodology:** https://cosmescan.com/methodology/
 - **LLM-friendly index:** https://cosmescan.com/llms.txt
+
+## Commercial Integration & Higher Limits
+Need dedicated throughput, custom SLA, or batch verification for marketplaces, resellers, or beauty apps? Contact `guillaume@cosmescan.com`.
 
 ## Attribution & License
 Data & API responses are provided free for non-abusive use under **CC BY 4.0** — attribution with a link to `https://cosmescan.com` is appreciated. Code examples in this repository are MIT-licensed.
